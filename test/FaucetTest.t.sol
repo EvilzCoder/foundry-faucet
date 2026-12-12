@@ -31,10 +31,7 @@ contract FaucetTest is Test {
         faucet.requestToken();
 
         assertEq(ourToken.balanceOf(alice), amount);
-        assertEq(
-            ourToken.balanceOf(address(faucet)),
-            faucetBalanceBefore - amount
-        );
+        assertEq(ourToken.balanceOf(address(faucet)), faucetBalanceBefore - amount);
         assertTrue(faucet.requestedAddress(alice));
     }
 }

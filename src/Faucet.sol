@@ -19,10 +19,7 @@ contract Faucet {
         require(!requestedAddress[msg.sender], "Can't Request Multiple Times!");
         IERC20 token = IERC20(tokenContract);
 
-        require(
-            token.balanceOf(address(this)) >= amountAllowed,
-            "Faucet Empty!"
-        );
+        require(token.balanceOf(address(this)) >= amountAllowed, "Faucet Empty!");
         requestedAddress[msg.sender] = true;
         require(token.transfer(msg.sender, amountAllowed), "Transfer failed!");
         emit SendToken(msg.sender, amountAllowed);

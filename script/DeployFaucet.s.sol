@@ -14,10 +14,7 @@ contract DeployFaucet is Script {
         vm.startBroadcast();
         OurToken ourToken = new OurToken(INITIAL_SUPPLY);
         Faucet faucet = new Faucet(address(ourToken));
-        require(
-            ourToken.transfer(address(faucet), FAUCET_AMOUNT),
-            "Funding failed!"
-        );
+        require(ourToken.transfer(address(faucet), FAUCET_AMOUNT), "Funding failed!");
         vm.stopBroadcast();
         return (ourToken, faucet);
     }

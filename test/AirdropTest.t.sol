@@ -45,10 +45,7 @@ contract AirdropTest is Test {
         vm.stopPrank();
 
         assertEq(ourToken.balanceOf(alice), 0);
-        assertEq(
-            ourToken.balanceOf(address(faucet)),
-            deployer.FAUCET_AMOUNT() - faucet.amountAllowed()
-        );
+        assertEq(ourToken.balanceOf(address(faucet)), deployer.FAUCET_AMOUNT() - faucet.amountAllowed());
         assertEq(ourToken.allowance(alice, address(airdrop)), 0);
 
         for (uint256 i = 0; i < recipients.length; i++) {
